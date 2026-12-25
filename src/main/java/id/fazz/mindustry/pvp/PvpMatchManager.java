@@ -1,6 +1,5 @@
 package id.fazz.mindustry.pvp;
 
-import arc.Core;
 import arc.util.CommandHandler;
 import arc.util.Log;
 import arc.util.Time;
@@ -37,8 +36,6 @@ public final class PvpMatchManager extends Plugin {
 
     @Override
     public void init() {
-        EventsSetup.install(this);
-
         arc.Events.on(ServerLoadEvent.class, event -> {
             // Give the dedicated server time to finish loading its map and network.
             Time.runTask(60f, () -> {
@@ -52,7 +49,7 @@ public final class PvpMatchManager extends Plugin {
             }
         });
 
-        arc.Events.on(Trigger.update, () -> {
+        arc.Events.run(Trigger.update, () -> {
             if (!matchActive || !Vars.state.isGame() || !Vars.state.rules.pvp) return;
             updateAccumulator += Time.delta;
             if (updateAccumulator >= 30f) {
