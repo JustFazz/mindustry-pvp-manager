@@ -1,0 +1,31 @@
+plugins {
+    id 'java'
+}
+
+group = 'id.fazz.mindustry'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.xpdustry.com/mindustry' }
+}
+
+dependencies {
+    compileOnly 'com.github.Anuken.Mindustry:core:v160.9'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+jar {
+    archiveBaseName = 'pvp-match-manager'
+    archiveVersion = ''
+}
