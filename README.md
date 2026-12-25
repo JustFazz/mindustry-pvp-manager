@@ -51,4 +51,4 @@ Each new match loads the selected map again from its original map file, rather t
 - The no-repeat rotation bag currently lives in memory. Restarting the server starts a fresh rotation cycle.
 - Newly added maps are picked up when the next rotation cycle begins; deleted maps are removed from the current pending pool.
 - The player limit is enforced when a player finishes joining; excess connections are kicked.
-- The plugin has been compiled against the Mindustry v160.9 API in GitHub Actions, but must still be tested on a live dedicated server with the user's maps before production use.
+- A green GitHub Actions build confirms compilation against the configured Mindustry v160.9 API. A live dedicated-server test with the actual maps is still required before production use.
