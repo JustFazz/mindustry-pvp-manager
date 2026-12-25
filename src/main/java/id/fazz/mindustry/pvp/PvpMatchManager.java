@@ -96,13 +96,13 @@ public final class PvpMatchManager extends Plugin {
 
         List<Map> pool = new ArrayList<>();
         for (Map map : Vars.maps.customMaps()) {
-            if (map != null && map.file != null && map.file.exists() && Gamemode.pvp.valid(map)) {
+            if (map != null && map.file != null && map.file.exists()) {
                 pool.add(map);
             }
         }
 
         if (pool.isEmpty()) {
-            Log.err("[PvP] No valid custom PvP maps found. Check config/maps/ and ensure each map has at least two teams.");
+            Log.err("[PvP] No custom map files found in the loaded map pool. Run `maps custom` and `reloadmaps` to verify the server map index.");
             intermission = false;
             return;
         }
