@@ -1,0 +1,6 @@
+name: PvP Match Manager
+main: id.fazz.mindustry.pvp.PvpMatchManager
+version: 1.0.0
+minGameVersion: 160
+description: Automated PvP match rotation manager.
+author: Faz
