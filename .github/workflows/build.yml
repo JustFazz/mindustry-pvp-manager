@@ -1,0 +1,31 @@
+name: Build Mindustry PvP Match Manager
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build plugin
+        run: gradle --no-daemon clean build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pvp-match-manager
+          path: build/libs/pvp-match-manager.jar
+          if-no-files-found: error
+          retention-days: 30
