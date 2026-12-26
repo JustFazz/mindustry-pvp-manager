@@ -5,6 +5,7 @@ import arc.util.Log;
 import arc.util.Time;
 import mindustry.Vars;
 import mindustry.game.EventType.PlayerJoin;
+import mindustry.game.EventType.RulesLoadEvent;
 import mindustry.game.EventType.ServerLoadEvent;
 import mindustry.game.EventType.Trigger;
 import mindustry.game.Gamemode;
@@ -138,9 +139,14 @@ public final class PvpMatchManager extends Plugin {
             Log.info("[PvP] Loading map '@'...", selected.plainName());
             Vars.logic.reset();
             Vars.world.loadMap(selected, selected.applyRules(Gamemode.pvp));
+            Vars.state.rules = selected.applyRules(Gamemode.pvp);
             Vars.state.rules.pvp = true;
             Vars.state.rules.attackMode = true;
+            arc.Events.fire(new RulesLoadEvent(Vars.state.rules));
             Vars.logic.play();
+            // Loading a world and starting logic does not open the multiplayer socket.
+            // Match the dedicated server `host <map> pvp` lifecycle.
+            Vars.netServer.openServer();
 
             currentMap = selected;
             matchActive = true;
